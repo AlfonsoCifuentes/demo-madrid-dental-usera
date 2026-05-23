@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental Usera — Tu dentista en el barrio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F8FFFE;
+      --teal: #00796B;
+      --teal-light: #E0F2F1;
+      --teal-dark: #004D40;
+      --text: #1C2B2A;
+      --text-muted: #4A6362;
+      --white: #FFFFFF;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--teal-light);
+      padding: 0 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo svg { flex-shrink: 0; }
+
+    .nav-phone {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--teal);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-phone:hover { background: var(--teal-dark); }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--white);
+      padding: 3rem 1.25rem 3.5rem;
+      text-align: center;
+      border-bottom: 3px solid var(--teal-light);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.4rem, 8vw, 4.5rem);
+      color: var(--teal-dark);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span { color: var(--teal); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: var(--teal);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      padding: 1rem 2.2rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 18px rgba(0,121,107,0.22);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .btn-call:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,77,64,0.28);
+    }
+
+    .btn-call:active { transform: translateY(0); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      color: var(--teal-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      border: 2px solid var(--teal);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--teal-light);
+    }
+
+    .hero-trust {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 2rem;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .trust-item svg { color: var(--teal); flex-shrink: 0; }
+
+    /* ─── SECTIONS SHARED ─── */
+    section { padding: 3rem 1.25rem; }
+    section:nth-child(even) { background: var(--teal-light); }
+
+    .section-label {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      color: var(--teal-dark);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    /* ─── SERVICIOS ─── */
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .servicio-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.4rem 1rem;
+      text-align: center;
+      border: 1.5px solid #C8E6C9;
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .servicio-card:hover {
+      box-shadow: 0 6px 20px rgba(0,121,107,0.12);
+      border-color: var(--teal);
+      transform: translateY(-3px);
+    }
+
+    .servicio-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 0.75rem;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .servicio-name {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--teal-dark);
+    }
+
+    /* ─── FEATURES ─── */
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.25rem;
+      border-left: 4px solid var(--teal);
+    }
+
+    .feature-icon {
+      color: var(--teal);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .feature-text span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── HORARIOS ─── */
+    .horarios-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1.5px solid #C8E6C9;
+      max-width: 480px;
+    }
+
+    .horario-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--teal-light);
+      font-size: 0.95rem;
+    }
+
+    .horario-row:last-child { border-bottom: none; }
+
+    .horario-row .dia {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .horario-row .hora { color: var(--text-muted); }
+
+    .badge-open {
+      background: var(--teal);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+    }
+
+    /* ─── MAPA / CÓMO LLEGAR ─── */
+    .llegar-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .llegar-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .info-row svg { color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+
+    .info-row div strong {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      color: var(--teal-dark);
+      font-size: 0.9rem;
+    }
+
+    .info-row div span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .mapa-placeholder {
+      width: 100%;
+      height: 220px;
+      background: #D7EEE9;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: var(--teal-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px dashed var(--teal);
+      transition: background 0.2s;
+    }
+
+    .mapa-placeholder:hover { background: #C4E6E0; }
+
+    .mapa-placeholder svg { color: var(--teal); }
+
+    /* ─── CONTACTO / CTA FINAL ─── */
+    .cta-final {
+      background: var(--teal-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .cta-final h2 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-final p {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      margin-bottom: 2rem;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-call-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--white);
+      color: var(--teal-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .btn-call-white:hover {
+      background: var(--teal-light);
+      transform: translateY(-2px);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      font-size: 0.82rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.75); text-decoration: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (min-width: 600px) {
+      .hero-cta-group { flex-direction: row; justify-content: center; }
+      .btn-call { width: auto; }
+      .llegar-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    @media (min-width: 900px) {
+      .hero { padding: 5rem 2rem 5.5rem; }
+      section { padding: 4rem 2rem; }
+      .servicios-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <!-- tooth icon SVG mono -->
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2C9.24 2 7 4.24 7 7c0 1.38.54 2.62 1.4 3.54C7.52 11.47 7 12.7 7 14c0 3.31 2.69 8 5 8s5-4.69 5-8c0-1.3-.52-2.53-1.4-3.46C16.46 9.62 17 8.38 17 7c0-2.76-2.24-5-5-5z"/>
+    </svg>
+    Dental Usera
+  </div>
+  <a href="tel:913609309" class="nav-phone">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    913 609 309
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Tu dentista en Usera</div>
+  <h1>Dentista en<br><span>Usera</span></h1>
+  <p class="hero-sub">Cerca de casa, sin esperas largas, sin sorpresas en el precio. Primera consulta sin coste.</p>
+
+  <div class="hero-cta-group">
+    <a href="tel:913609309" class="btn-call">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      913&nbsp;609&nbsp;309
+    </a>
+    <a href="#servicios" class="btn-secondary">
+      Ver Servicios
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-trust">
+    <span class="trust-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Primera consulta sin coste
+    </span>
+    <span class="trust-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Atendemos familias
+    </span>
+    <span class="trust-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Sin esperas largas
+    </span>
+    <span class="trust-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Urgencias dentales
+    </span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <span class="section-label">Lo que hacemos</span>
+  <h2 class="section-title">Nuestros Servicios</h2>
+  <p class="section-desc">Tratamientos completos para toda la familia, con precios claros y sin letras pequeñas.</p>
+
+  <div class="servicios-grid">
+
+    <div class="servicio-card">
+      <div class="servicio-icon">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4"/>
+          <path d="M12 2C9.24 2 7 4.24 7 7c0 1.38.54 2.62 1.4 3.54C7.52 11.47 7 12.7 7 14c0 3.31 2.69 8 5 8s5-4.69 5-8c0-1.3-.52-2.53-1.4-3.46C16.46 9.62 17 8.38 17 7c0-2.76-2.24-5-5-5z"/>
+        </svg>
+      </div>
+      <div class="servicio-name">Limpieza Dental</div>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="12" rx="2"/>
+          <path d="M7 8V6a5 5 0 0 1 10 0v2"/>
+          <line x1="12" y1="12" x2="12" y2="16"/>
+        </svg>
+      </div>
+      <div class="servicio-name">Empastes</div>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12s1.5 2 4 2 4-2 4-2"/>
+          <line x1="9" y1="9" x2="9.01" y2="9"/>
+          <line x1="15" y1="9" x2="15.01" y2="9"/>
+        </svg>
+      </div>
+      <div class="servicio-name">Ortodoncia</div>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <div class="servicio-name">Urgencias</div>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+          <path d="M9 9h.01M15 9h.01"/>
+          <path d="M7 7l1.5 1M17 7l-1.5 1"/>
+        </svg>
+      </div>
+      <div class="servicio-name">Blanqueamiento</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POR QUÉ NOSOTROS -->
+<section id="nosotros">
+  <span class="section-label">Por qué elegirnos</span>
+  <h2 class="section-title">Tu dentista de barrio,<br>de verdad</h2>
+
+  <div class="features-list">
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="feature-text">
+        <strong>Atendemos a familias enteras</strong>
+        <span>Niños, adultos y mayores. Tratamos a toda la familia con cariño y cercanía.</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="feature-text">
+        <strong>Sin esperas largas</strong>
+        <span>Gestión de agenda eficiente. Respetamos tu tiempo, cita a cita.</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="feature-text">
+        <strong>Precios claros, sin sorpresas</strong>
+        <span>Presupuesto detallado antes de empezar. Sin costes ocultos.</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="feature-text">
+        <strong>Urgencias dentales</strong>
+        <span>¿Te duele una muela? Llama ahora. Atendemos urgencias lo antes posible.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section id="horarios">
+  <span class="section-label">Cuándo estamos</span>
+  <h2 class="section-title">Horario de Atención</h2>
+  <p class="section-desc">Abrimos de lunes a sábado para adaptarnos a tu agenda.</p>
+
+  <div class="horarios-box">
+    <div class="horario-row">
+      <span class="dia">Lunes — Viernes</span>
+      <span class="hora">09:00 – 20:00</span>
+      <span class="badge-open">Abierto</span>
+    </div>
+    <div class="horario-row">
+      <span class="dia">Sábado</span>
+      <span class="hora">10:00 – 14:00</span>
+    </div>
+    <div class="horario-row">
+      <span class="dia">Domingo</span>
+      <span class="hora">Cerrado</span>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO LLEGAR -->
+<section id="llegar">
+  <span class="section-label">Dónde estamos</span>
+  <h2 class="section-title">Cómo Llegar</h2>
+
+  <div class="llegar-grid">
+    <div class="llegar-info">
+      <div class="info-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div>
+          <strong>Dirección</strong>
+          <span>C/ Marcelo Usera, 102<br>28026 Madrid</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div>
+          <strong>Teléfono</strong>
+          <span><a href="tel:913609309" style="color:var(--teal);font-weight:600;">913 609 309</a></span>
+        </div>
+      </div>
+      <div class="info-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div>
+          <strong>Transporte público</strong>
+          <span>Metro: Pradolongo (L3)<br>Bus: 23, 55, 78</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://maps.google.com/?q=Calle+Marcelo+Usera+102+Madrid" target="_blank" rel="noopener" class="mapa-placeholder">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Ver en Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <h2>¿Tienes alguna duda?</h2>
+  <p>Llámanos y te atendemos enseguida. Primera consulta sin coste.</p>
+  <a href="tel:913609309" class="btn-call-white">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    913&nbsp;609&nbsp;309
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Clínica Dental Usera · C/ Marcelo Usera, 102, Madrid · <a href="tel:913609309">913 609 309</a></p>
+</footer>
+
+</body>
+</html>
